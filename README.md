@@ -24,5 +24,10 @@ Empirical & formally certified study comparing **Algorithmic Information Theory 
 ```sh
 make clean && make test        # Build, Pure-GPR, Z3, Lean + leanchecker, Metal GPU selftest, Auditor flow/scan
 make study                     # Re-run 60-photo INFO vs BLOOM benchmark (uses cached corpus or fetches cleanly)
+make masterpieces              # Run zero-shot verification across 16 world paintings
 python3 -m http.server 8765    # Open http://localhost:8765/web/index.html for interactive scatter plot
 ```
+
+## License
+
+MIT License — see [LICENSE](LICENSE).
