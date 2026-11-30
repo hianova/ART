@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ART — INFO (Algorithmic MDL) vs BLOOM (Metal 3 Spatial-Optical) Documentary Photo Study</title>
+  <style>
+    :root {
+      --bg: #0c0f14;
+      --panel: #151a22;
+      --border: #273142;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --award: #f2b705;
+      --web: #39bae6;
+      --ctrl: #ff6b8b;
+      --ok: #3fb950;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 24px 40px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.5rem; }
+    .sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 18px; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .card .k { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .card .v { font-size: 1.45rem; font-weight: 700; margin-top: 4px; }
+    .card .m { color: var(--muted); font-size: 0.82rem; margin-top: 4px; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 980px) { .grid { grid-template-columns: 1fr; } }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .panel h2 { margin: 0 0 10px; font-size: 1.05rem; }
+    .controls {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+    }
+    select {
+      background: #0d1219;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 8px;
+    }
+    canvas {
+      width: 100%;
+      height: 400px;
+      background: #0a0d12;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: crosshair;
+      display: block;
+    }
+    .legend { display: flex; gap: 16px; font-size: 0.82rem; margin-top: 8px; color: var(--muted); }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+    th, td {
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th { color: var(--muted); font-weight: 600; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .badge-info { background: #1f334a; color: #79c0ff; padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; }
+    .badge-bloom { background: #2d2415; color: #f2b705; padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; }
+    .insp-row { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px dashed #222b38; font-size: 0.84rem; }
+    a { color: #58a6ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <h1>ART — 得獎紀實攝影 vs. 一般網路隨手拍：<code>INFO</code> 與 <code>BLOOM</code> 雙引擎實證</h1>
+  <div class="sub" id="subtitle">Loading build/art_study_results.json ...</div>
+
+  <div class="cards" id="cards"></div>
+
+  <div class="grid">
+    <div class="panel">
+      <h2>INFO vs BLOOM 特徵空間散佈圖（點擊任意點檢視照片與數據）</h2>
+      <div class="controls">
+        <label>X 軸：<select id="xSel"></select></label>
+        <label>Y 軸：<select id="ySel"></select></label>
+      </div>
+      <canvas id="scatter" width="760" height="400"></canvas>
+      <div class="legend">
+        <span><span class="dot" style="background:var(--award)"></span>得獎紀實 (n=30)</span>
+        <span><span class="dot" style="background:var(--web)"></span>一般手機/網路 (n=30)</span>
+        <span><span class="dot" style="background:var(--ctrl)"></span>合成極端對照組 (n=4)</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>樣本檢視器 (Sample Inspector)</h2>
+      <div id="inspector" class="mono" style="font-size:0.84rem; color:var(--muted)">
+        點擊左側散佈圖上的任意樣本，即可查看來源類別、作者去重紀錄與全套 INFO / BLOOM 數值。
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>各特徵統計分離力排行（Cohen's d, ROC-AUC, 2,000-shuffle 置換檢定 p 值）</h2>
+    <table id="featTable">
+      <thead>
+        <tr>
+          <th>引擎</th><th>特徵</th><th>Award (n=30)</th><th>Web (n=30)</th>
+          <th>Cohen's d</th><th>ROC-AUC</th><th>p-value</th><th>方向</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+<script>
+let STUDY = null;
+let MANIFEST = {};
+let POINTS = [];
+
+async function init() {
+  try {
+    const [rRes, mRes] = await Promise.all([
+      fetch('../build/art_study_results.json'),
+      fetch('../docs/CORPUS_MANIFEST.json')
+    ]);
+    STUDY = await rRes.json();
+    const mJson = await mRes.json();
+    for (const p of (mJson.photos || [])) MANIFEST[p.id] = p;
+
+    document.getElementById('subtitle').textContent =
+      `樣本：${STUDY.sample_counts.award} 得獎紀實 + ${STUDY.sample_counts.web} 一般隨手拍（全部去 EXIF 並統一 256×256；每位攝影師最多 1 張） | ` +
+      `Metal GPU (${STUDY.metal_device}): ${Number(STUDY.metal_total_gpu_ms).toFixed(2)} ms / ${STUDY.sample_counts.award + STUDY.sample_counts.web + STUDY.sample_counts.controls} 張`;
+
+    renderCards();
+    renderControls();
+    renderTable();
+    drawScatter();
+  } catch (e) {
+    document.getElementById('subtitle').textContent =
+      '無法直接以 file:// 讀取 JSON；請在 ART 根目錄執行 python3 -m http.server 8765 後開啟 http://localhost:8765/web/index.html';
+  }
+}
+
+function renderCards() {
+  const ab = STUDY.ablation;
+  const items = [
+    ['INFO-Only (All 11)', ab.INFO_all],
+    ['INFO-Only (Top 3)', ab.INFO_top3],
+    ['BLOOM Metal GPU (All 10)', ab.BLOOM_all],
+    ['BLOOM Metal GPU (Top 3)', ab.BLOOM_top3],
+    ['INFO + BLOOM Fusion (Top)', ab.FUSION_top3],
+  ];
+  const el = document.getElementById('cards');
+  el.innerHTML = items.map(([name, m]) => `
+    <div class="card">
+      <div class="k">${name}</div>
+      <div class="v">${(m.cv5_auc).toFixed(3)} AUC</div>
+      <div class="m">LOOCV: ${(m.loocv_acc*100).toFixed(1)}% (AUC ${m.loocv_auc.toFixed(3)}) | 5-Fold: ${(m.cv5_acc*100).toFixed(1)}%</div>
+    </div>
+  `).join('');
+}
+
+function renderControls() {
+  const feats = STUDY.feature_stats.map(s => s.feature);
+  const xSel = document.getElementById('xSel');
+  const ySel = document.getElementById('ySel');
+  for (const f of feats) {
+    xSel.add(new Option(f, f));
+    ySel.add(new Option(f, f));
+  }
+  xSel.value = feats.includes('info_bpb_32') ? 'info_bpb_32' : feats[0];
+  ySel.value = STUDY.feature_stats[0].feature;
+  xSel.onchange = drawScatter;
+  ySel.onchange = drawScatter;
+}
+
+function renderTable() {
+  const tb = document.querySelector('#featTable tbody');
+  tb.innerHTML = STUDY.feature_stats.map(s => `
+    <tr>
+      <td><span class="${s.engine === 'INFO' ? 'badge-info' : 'badge-bloom'}">${s.engine}</span></td>
+      <td class="mono">${s.feature}</td>
+      <td class="mono">${s.award_mean.toFixed(3)} ± ${s.award_std.toFixed(3)}</td>
+      <td class="mono">${s.web_mean.toFixed(3)} ± ${s.web_std.toFixed(3)}</td>
+      <td class="mono">${s.cohen_d >= 0 ? '+' : ''}${s.cohen_d.toFixed(3)}</td>
+      <td class="mono">${s.abs_auc.toFixed(4)}</td>
+      <td class="mono">${s.perm_p.toFixed(4)}</td>
+      <td>${s.direction}</td>
+    </tr>
+  `).join('');
+}
+
+function drawScatter() {
+  const xf = document.getElementById('xSel').value;
+  const yf = document.getElementById('ySel').value;
+  const cv = document.getElementById('scatter');
+  const ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height, pad = 48;
+  ctx.clearRect(0, 0, W, H);
+
+  const all = [...STUDY.photos, ...STUDY.controls];
+  const xs = all.map(r => Number(r[xf]));
+  const ys = all.map(r => Number(r[yf]));
+  const xmin = Math.min(...xs), xmax = Math.max(...xs) + 1e-6;
+  const ymin = Math.min(...ys), ymax = Math.max(...ys) + 1e-6;
+
+  ctx.strokeStyle = '#273142';
+  ctx.lineWidth = 1;
+  ctx.strokeRect(pad, 20, W - pad - 20, H - pad - 20);
+  ctx.fillStyle = '#8b949e';
+  ctx.font = '11px monospace';
+  ctx.fillText(xmin.toFixed(2), pad, H - 14);
+  ctx.fillText(xmax.toFixed(2), W - 58, H - 14);
+  ctx.fillText(ymax.toFixed(2), 6, 30);
+  ctx.fillText(ymin.toFixed(2), 6, H - pad);
+
+  POINTS = [];
+  for (const r of all) {
+    const px = pad + ((Number(r[xf]) - xmin) / (xmax - xmin)) * (W - pad - 30);
+    const py = (H - pad) - ((Number(r[yf]) - ymin) / (ymax - ymin)) * (H - pad - 30);
+    POINTS.push({ px, py, rec: r });
+    ctx.beginPath();
+    if (r.group === 'award') {
+      ctx.fillStyle = '#f2b705';
+      ctx.arc(px, py, 6, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (r.group === 'web') {
+      ctx.fillStyle = '#39bae6';
+      ctx.arc(px, py, 6, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      ctx.fillStyle = '#ff6b8b';
+      ctx.fillRect(px - 5, py - 5, 10, 10);
+    }
+  }
+}
+
+document.getElementById('scatter').addEventListener('click', (ev) => {
+  if (!POINTS.length) return;
+  const cv = ev.target;
+  const rect = cv.getBoundingClientRect();
+  const mx = (ev.clientX - rect.left) * (cv.width / rect.width);
+  const my = (ev.clientY - rect.top) * (cv.height / rect.height);
+  let best = null, bestD = 1e9;
+  for (const p of POINTS) {
+    const d = (p.px - mx) ** 2 + (p.py - my) ** 2;
+    if (d < bestD) { bestD = d; best = p; }
+  }
+  if (best && bestD < 400) {
+    const r = best.rec;
+    const m = MANIFEST[r.id] || {};
+    const insp = document.getElementById('inspector');
+    const keys = ['info_bpb_32', 'info_bpb_256', 'info_scale_gap', 'info_fg_bg_gap',
+                  'bloom_ortho_align', 'bloom_zone_entropy', 'bloom_tonal_span',
+                  'bloom_grad_coherence', 'bloom_mean_sat', 'bloom_edge_gini', 'bloom_focus_ratio'];
+    insp.innerHTML = `
+      <div style="color:var(--text); font-weight:700; margin-bottom:6px">${r.id} (${r.group})</div>
+      <div style="margin-bottom:6px">${r.title}</div>
+      ${m.artist ? `<div style="margin-bottom:4px">Artist: ${m.artist}</div>` : ''}
+      ${m.page_url ? `<div style="margin-bottom:8px"><a href="${m.page_url}" target="_blank">Wikimedia Commons 原頁</a></div>` : ''}
+      ${keys.map(k => `<div class="insp-row"><span>${k}</span><span>${Number(r[k]).toFixed(4)}</span></div>`).join('')}
+    `;
+  }
+});
+
+init();
+</script>
+</body>
+</html>

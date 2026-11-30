@@ -1,0 +1,17 @@
+build/
+*.o
+*.a
+*.olean
+*.fir
+*.fir2
+*.flwa
+__pycache__/
+.DS_Store
+include/art_flow_arena.h
+include/art_flow_contract.h
+include/art_flow_kernel.h
+include/art_schema_hash.h
+proofs/art_arena_schema.smt2
+proofs/art_contract.smt2
+proofs/art_hilbert_equiv.smt2
+proofs/art_hilbert_kernel.smt2
