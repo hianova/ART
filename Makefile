@@ -13,7 +13,7 @@ GPR_FLAGS   := -std=c17 -O2 -ffreestanding -fno-builtin -fno-stack-protector -mg
 HOST_FLAGS  := -std=c17 -O2 -Wall -Wextra -Werror -Wpedantic -Wconversion -Iinclude -I$(FLOW_DIR)/core -I$(FLOW_DIR)/sdk
 METAL_FLAGS := -std=c++17 -O2 -Wall -Wextra -Werror -fobjc-arc -framework Metal -framework Foundation
 
-.PHONY: all flow-gen pure-gpr cli metal-gpu z3 lean selftest study audit test clean
+.PHONY: all flow-gen pure-gpr cli metal-gpu z3 lean selftest study masterpieces audit test clean
 
 all: flow-gen pure-gpr cli metal-gpu
 
@@ -81,6 +81,9 @@ selftest: cli metal-gpu
 study: cli metal-gpu
 	$(PYTHON) experiments/fetch_corpus.py
 	$(PYTHON) experiments/photo_study.py
+
+masterpieces: cli metal-gpu study
+	$(PYTHON) experiments/masterpiece_verify.py
 
 audit: all lean z3
 	$(AUDITOR) flow . --hott --strict

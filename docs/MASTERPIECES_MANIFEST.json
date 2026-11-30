@@ -1,0 +1,183 @@
+{
+  "corpus": "world_masterpieces_256x256_normalized",
+  "normalization": "256x256 lanczos raw rgb24/rgba8 metadata-stripped",
+  "count": 16,
+  "items": [
+    {
+      "id": "mp_01",
+      "title": "Mona Lisa",
+      "artist": "Leonardo da Vinci",
+      "year": "1503",
+      "movement": "High Renaissance",
+      "commons_title": "File:Mona Lisa, by Leonardo da Vinci, from C2RMF retouched.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File%3AMona%20Lisa%2C%20by%20Leonardo%20da%20Vinci%2C%20from%20C2RMF%20retouched.jpg",
+      "orig_width": "cached",
+      "orig_height": "cached"
+    },
+    {
+      "id": "mp_02",
+      "title": "Girl with a Pearl Earring",
+      "artist": "Johannes Vermeer",
+      "year": "1665",
+      "movement": "Dutch Golden Age",
+      "commons_title": "File:1665 Girl with a Pearl Earring.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File%3A1665%20Girl%20with%20a%20Pearl%20Earring.jpg",
+      "orig_width": "cached",
+      "orig_height": "cached"
+    },
+    {
+      "id": "mp_03",
+      "title": "The Milkmaid",
+      "artist": "Johannes Vermeer",
+      "year": "1658",
+      "movement": "Dutch Golden Age",
+      "commons_title": "File:Johannes Vermeer - Het melkmeisje - Google Art Project.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File%3AJohannes%20Vermeer%20-%20Het%20melkmeisje%20-%20Google%20Art%20Project.jpg",
+      "orig_width": "cached",
+      "orig_height": "cached"
+    },
+    {
+      "id": "mp_04",
+      "title": "The Night Watch",
+      "artist": "Rembrandt van Rijn",
+      "year": "1642",
+      "movement": "Dutch Golden Age",
+      "commons_title": "File:The Night Watch - HD.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File%3AThe%20Night%20Watch%20-%20HD.jpg",
+      "orig_width": "cached",
+      "orig_height": "cached"
+    },
+    {
+      "id": "mp_05",
+      "title": "The Starry Night",
+      "artist": "Vincent van Gogh",
+      "year": "1889",
+      "movement": "Post-Impressionism",
+      "commons_title": "File:Van Gogh - Starry Night - Google Art Project.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File%3AVan%20Gogh%20-%20Starry%20Night%20-%20Google%20Art%20Project.jpg",
+      "orig_width": "cached",
+      "orig_height": "cached"
+    },
+    {
+      "id": "mp_06",
+      "title": "Sunflowers",
+      "artist": "Vincent van Gogh",
+      "year": "1888",
+      "movement": "Post-Impressionism",
+      "commons_title": "File:Vincent Willem van Gogh 127.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File%3AVincent%20Willem%20van%20Gogh%20127.jpg",
+      "orig_width": "cached",
+      "orig_height": "cached"
+    },
+    {
+      "id": "mp_07",
+      "title": "The Great Wave off Kanagawa",
+      "artist": "Katsushika Hokusai",
+      "year": "1831",
+      "movement": "Ukiyo-e",
+      "commons_title": "File:Great Wave off Kanagawa2.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File%3AGreat%20Wave%20off%20Kanagawa2.jpg",
+      "orig_width": "cached",
+      "orig_height": "cached"
+    },
+    {
+      "id": "mp_08",
+      "title": "The Birth of Venus",
+      "artist": "Sandro Botticelli",
+      "year": "1485",
+      "movement": "Early Renaissance",
+      "commons_title": "File:Sandro Botticelli - La nascita di Venere - Google Art Project - edited.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File%3ASandro%20Botticelli%20-%20La%20nascita%20di%20Venere%20-%20Google%20Art%20Project%20-%20edited.jpg",
+      "orig_width": "cached",
+      "orig_height": "cached"
+    },
+    {
+      "id": "mp_09",
+      "title": "Wanderer above the Sea of Fog",
+      "artist": "Caspar David Friedrich",
+      "year": "1818",
+      "movement": "Romanticism",
+      "commons_title": "File:Caspar David Friedrich - Wanderer above the sea of fog.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File%3ACaspar%20David%20Friedrich%20-%20Wanderer%20above%20the%20sea%20of%20fog.jpg",
+      "orig_width": "cached",
+      "orig_height": "cached"
+    },
+    {
+      "id": "mp_10",
+      "title": "The Scream",
+      "artist": "Edvard Munch",
+      "year": "1893",
+      "movement": "Expressionism",
+      "commons_title": "File:Edvard Munch, 1893, The Scream, oil, tempera and pastel on cardboard, 91 x 73 cm, National Gallery of Norway.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File%3AEdvard%20Munch%2C%201893%2C%20The%20Scream%2C%20oil%2C%20tempera%20and%20pastel%20on%20cardboard%2C%2091%20x%2073%20cm%2C%20National%20Gallery%20of%20Norway.jpg",
+      "orig_width": "cached",
+      "orig_height": "cached"
+    },
+    {
+      "id": "mp_11",
+      "title": "Las Meninas",
+      "artist": "Diego Velazquez",
+      "year": "1656",
+      "movement": "Baroque",
+      "commons_title": "File:Las Meninas, by Diego Velázquez, from Prado in Google Earth.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Las_Meninas%2C_by_Diego_Vel%C3%A1zquez%2C_from_Prado_in_Google_Earth.jpg/960px-Las_Meninas%2C_by_Diego_Vel%C3%A1zquez%2C_from_Prado_in_Google_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "orig_width": "26065",
+      "orig_height": "30000"
+    },
+    {
+      "id": "mp_12",
+      "title": "Impression, Sunrise",
+      "artist": "Claude Monet",
+      "year": "1872",
+      "movement": "Impressionism",
+      "commons_title": "File:Monet - Impression, Sunrise.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Monet_-_Impression%2C_Sunrise.jpg/960px-Monet_-_Impression%2C_Sunrise.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "orig_width": "5773",
+      "orig_height": "4478"
+    },
+    {
+      "id": "mp_13",
+      "title": "Liberty Leading the People",
+      "artist": "Eugene Delacroix",
+      "year": "1830",
+      "movement": "Romanticism",
+      "commons_title": "File:Eugène Delacroix - Le 28 Juillet. La Liberté guidant le peuple.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Eug%C3%A8ne_Delacroix_-_Le_28_Juillet._La_Libert%C3%A9_guidant_le_peuple.jpg/960px-Eug%C3%A8ne_Delacroix_-_Le_28_Juillet._La_Libert%C3%A9_guidant_le_peuple.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "orig_width": "5946",
+      "orig_height": "4771"
+    },
+    {
+      "id": "mp_14",
+      "title": "The Kiss",
+      "artist": "Gustav Klimt",
+      "year": "1908",
+      "movement": "Art Nouveau",
+      "commons_title": "File:The Kiss - Gustav Klimt - Google Cultural Institute.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg/960px-The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "orig_width": "7376",
+      "orig_height": "7401"
+    },
+    {
+      "id": "mp_15",
+      "title": "American Gothic",
+      "artist": "Grant Wood",
+      "year": "1930",
+      "movement": "Regionalism",
+      "commons_title": "File:Grant Wood - American Gothic - Google Art Project.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Grant_Wood_-_American_Gothic_-_Google_Art_Project.jpg/960px-Grant_Wood_-_American_Gothic_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "orig_width": "4973",
+      "orig_height": "6001"
+    },
+    {
+      "id": "mp_16",
+      "title": "A Sunday on La Grande Jatte",
+      "artist": "Georges Seurat",
+      "year": "1884",
+      "movement": "Neo-Impressionism",
+      "commons_title": "File:A Sunday on La Grande Jatte, Georges Seurat, 1884.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/A_Sunday_on_La_Grande_Jatte%2C_Georges_Seurat%2C_1884.jpg/960px-A_Sunday_on_La_Grande_Jatte%2C_Georges_Seurat%2C_1884.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "orig_width": "20000",
+      "orig_height": "13313"
+    }
+  ]
+}
